@@ -32,11 +32,11 @@ export interface ChoiceParams {
 
 /** «Воспроизведи последовательность» */
 export interface SequenceParams {
-  /** время показа одного цвета, мс */
+  /** время показа всей последовательности, мс */
   showTimeMs: number;
-  /** длина последовательности */
+  /** количество цветов в последовательности */
   length: number;
-  /** минимальное различие между цветами внутри последовательности, Delta E */
+  /** минимальное различие между цветами, Delta E */
   minDeltaE: number;
 }
 
@@ -57,8 +57,8 @@ export const CHOICE_LEVELS: Record<Difficulty, ChoiceParams> = {
 };
 
 export const SEQUENCE_LEVELS: Record<Difficulty, SequenceParams> = {
-  1: { showTimeMs: 900, length: 3, minDeltaE: 25 },
-  2: { showTimeMs: 700, length: 4, minDeltaE: 20 },
+  1: { showTimeMs: 5000, length: 4, minDeltaE: 25 },
+  2: { showTimeMs: 7000, length: 6, minDeltaE: 20 },
   3: { showTimeMs: 600, length: 5, minDeltaE: 15 },
   4: { showTimeMs: 450, length: 6, minDeltaE: 12 },
   5: { showTimeMs: 350, length: 7, minDeltaE: 10 },
