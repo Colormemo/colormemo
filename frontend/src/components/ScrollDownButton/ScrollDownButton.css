@@ -1,0 +1,67 @@
+
+/* --- Кнопка прокрутки вниз --- */
+
+.scroll-down-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+  cursor: pointer;
+
+  transition: transform 250ms ease;
+}
+
+/* SVG-иконка */
+
+.scroll-down-button__icon {
+  display: block;
+
+  width: 40px;
+  height: 40px;
+
+  pointer-events: none;
+
+  filter: drop-shadow(0 2px 10px rgba(54, 54, 54, 0.25));
+}
+
+/* Наведение */
+
+@media (hover: hover) {
+  .scroll-down-button:hover {
+    transform: translateY(5px);
+  }
+}
+
+/* Нажатие */
+
+.scroll-down-button:active {
+  transform: translateY(8px);
+}
+
+/* Управление с клавиатуры */
+
+.scroll-down-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* Поддержка уменьшенного движения */
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-down-button {
+    transition: none;
+  }
+
+  .scroll-down-button:hover,
+  .scroll-down-button:active {
+    transform: none;
+  }
+}

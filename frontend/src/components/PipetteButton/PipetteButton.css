@@ -1,0 +1,142 @@
+
+/* --- Кнопка с пипеткой --- */
+
+.pipette-button {
+  --picker-size: 44px;
+  --picker-expanded-width: 328px;
+  --picker-duration: 400ms;
+
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+
+  width: var(--picker-size);
+  height: var(--picker-size);
+
+  padding: 0;
+  border: none;
+  border-radius: 22px;
+
+  background: rgba(0, 0, 0, 0.3);
+  color: #ffffff;
+  text-decoration: none;
+
+  font-family: 'Golos Text', sans-serif;
+
+  overflow: hidden;
+  cursor: pointer;
+
+  transition:
+    width var(--picker-duration) ease-in-out,
+    background-color 200ms ease;
+}
+
+/* Круглая часть кнопки */
+
+.pipette-button__circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 var(--picker-size);
+
+  width: var(--picker-size);
+  height: var(--picker-size);
+
+  border-radius: 50%;
+  background: transparent;
+
+  transition: background-color 200ms ease;
+}
+
+/* SVG-иконка */
+
+.pipette-button__icon {
+  display: block;
+
+  width: 28px;
+  height: 28px;
+
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+/* Скрытая текстовая часть */
+
+.pipette-button__text {
+  flex-shrink: 0;
+
+  padding-left: 10px;
+  padding-right: 10px;
+
+  font-size: 18px;
+  font-weight: 100;
+  line-height: 1;
+  letter-spacing: 0;
+
+  white-space: nowrap;
+
+  opacity: 0;
+  transform: translateX(-8px);
+
+  transition:
+    opacity 250ms ease,
+    transform 350ms ease;
+}
+
+/* --- Hover и управление с клавиатуры --- */
+
+.pipette-button:hover,
+.pipette-button:focus-visible {
+  width: var(--picker-expanded-width);
+}
+
+.pipette-button:hover .pipette-button__circle,
+.pipette-button:focus-visible .pipette-button__circle {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.pipette-button:hover .pipette-button__text,
+.pipette-button:focus-visible .pipette-button__text {
+  opacity: 1;
+  transform: translateX(0);
+
+  transition-delay: 80ms;
+}
+
+/* --- Состояние нажатия --- */
+
+.pipette-button:active {
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* --- Фокус с клавиатуры --- */
+
+.pipette-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
+
+/* --- Телефон --- */
+
+@media (max-width: 560px) {
+  .pipette-button {
+    --picker-expanded-width: 280px;
+  }
+
+  .pipette-button__text {
+    font-size: 16px;
+  }
+}
+
+/* --- Поддержка уменьшенного движения --- */
+
+@media (prefers-reduced-motion: reduce) {
+  .pipette-button,
+  .pipette-button__circle,
+  .pipette-button__text {
+    transition: none;
+  }
+}

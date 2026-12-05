@@ -12,44 +12,119 @@
   gap: 48px;
 }
 
+
 /* --- Первый экран --------------------------------------------------------- */
 
 .hero {
+  position: relative;
+
+  width: min(70vw, 1320px);
+  justify-self: center;
+
   min-height: calc(100vh - 74px);
   min-height: calc(100svh - 74px);
 
   display: grid;
   align-content: center;
-  justify-items: center;
+  justify-items: start;
 
-  gap: 24px;
-  text-align: center;
-  padding: 40px 20px 64px;
+  text-align: left;
+  padding: 40px 0 64px;
 }
+
+/* Общий контейнер первого экрана */
+
+.hero__content {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: 20px;
+
+  transform: translate(100px, -50px);
+}
+
+
+/* Заголовок и кнопка с пипеткой */
+
+.hero__heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+}
+
+/* Контейнер кнопки */
+
+.hero__action {
+  position: relative;
+
+  flex: 0 0 44px;
+
+  width: 44px;
+  height: 44px;
+}
+
+.hero__action > .pipette-button {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+
+/* Заголовок ColorMemo */
 
 .hero__title {
   margin: 0;
-  max-width: 16ch;
-  font-size: clamp(32px, 6vw, 54px);
+
+  font-family: 'Golos Text', sans-serif;
+  font-size: clamp(42px, 7.8vw, 120px);
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.04em;
-  text-wrap: balance;
+  line-height: 1;
+  letter-spacing: 0;
+
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(54, 54, 54, 0.25);
 }
 
-/* Выделенное слово — акцентом кита, а не просто жирным. */
-.hero__you {
-  color: var(--accent);
-  text-transform: uppercase;
-}
+/* Описание приложения */
 
 .hero__text {
-  margin: 0;
-  max-width: 46ch;
-  font-size: 17px;
-  line-height: 1.5;
-  color: var(--ink);
+  margin: 0 0 0 16px;
+  max-width: 620px;
+
+  font-family: 'Golos Text', sans-serif;
+  font-size: 18px;
+  font-weight: 100;
+  line-height: 1;
+  letter-spacing: 0;
+
+  color: #ffffff;
+  text-shadow: 0 2px 10px rgba(54, 54, 54, 0.25);
 }
+
+
+/* Стрелочка прокрутки вниз */
+
+.hero__scroll {
+  position: absolute;
+
+  bottom: 16px;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  z-index: 1;
+}
+
+/* Отступ при прокрутке до раздела игр */
+
+#home-games {
+  scroll-margin-top: 24px;
+}
+
 
 /* --- Секции --------------------------------------------------------------- */
 
@@ -126,6 +201,17 @@
 }
 
 /* --- Телефон -------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .hero__heading {
+    flex-wrap: wrap;
+  }
+
+  .hero__action {
+    flex-basis: 100%;
+    width: 100%;
+  }
+}
+
 
 @media (max-width: 560px) {
   .home {
@@ -133,12 +219,37 @@
   padding: 0 14px 64px;
 }
 
+
 .hero {
+  width: 100%;
+
   min-height: calc(100vh - 130px);
   min-height: calc(100svh - 130px);
+
   padding: 32px 4px 48px;
-  gap: 20px;
 }
+
+.hero__content {
+  gap: 16px;
+}
+
+.hero__heading {
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hero__title {
+  font-size: clamp(36px, 11vw, 60px);
+}
+
+.hero__text {
+  margin-left: 0;
+  max-width: 100%;
+
+  font-size: 16px;
+  line-height: 1.25;
+}
+
 
   .explain__row {
     gap: 16px;
