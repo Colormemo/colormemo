@@ -80,6 +80,29 @@ a {
   width: 100%;
 }
 
+
+/* --- Слои главной страницы --- */
+
+.app--home {
+  position: relative;
+  isolation: isolate;
+
+  display: grid;
+  grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.app--home > .header {
+  position: relative;
+  z-index: 2;
+}
+
+.app--home > .content {
+  position: relative;
+  z-index: 1;
+}
+
+
 /* --- Шапка ---------------------------------------------------------------- */
 
 .header {

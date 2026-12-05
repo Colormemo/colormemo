@@ -7,7 +7,7 @@
 .home {
   max-width: 1000px;
   margin: 0 auto;
-  padding: 16px 16px 80px;
+  padding: 0 16px 80px;
   display: grid;
   gap: 48px;
 }
@@ -15,11 +15,16 @@
 /* --- Первый экран --------------------------------------------------------- */
 
 .hero {
+  min-height: calc(100vh - 74px);
+  min-height: calc(100svh - 74px);
+
   display: grid;
+  align-content: center;
   justify-items: center;
-  gap: 18px;
+
+  gap: 24px;
   text-align: center;
-  padding: 56px 20px 8px;
+  padding: 40px 20px 64px;
 }
 
 .hero__title {
@@ -43,7 +48,7 @@
   max-width: 46ch;
   font-size: 17px;
   line-height: 1.5;
-  color: var(--muted-ink);
+  color: var(--ink);
 }
 
 /* --- Секции --------------------------------------------------------------- */
@@ -124,13 +129,16 @@
 
 @media (max-width: 560px) {
   .home {
-    gap: 36px;
-    padding: 12px 14px 64px;
-  }
+  gap: 36px;
+  padding: 0 14px 64px;
+}
 
-  .hero {
-    padding: 32px 4px 0;
-  }
+.hero {
+  min-height: calc(100vh - 130px);
+  min-height: calc(100svh - 130px);
+  padding: 32px 4px 48px;
+  gap: 20px;
+}
 
   .explain__row {
     gap: 16px;
