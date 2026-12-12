@@ -96,8 +96,8 @@ export async function me(): Promise<PublicUser | null> {
 
 // --- Игры ------------------------------------------------------------------
 
-export function startTask(gameType: GameType, difficulty: Difficulty): Promise<GameTask> {
-  return post<GameTask>(API_ROUTES.startTask, { gameType, difficulty });
+export function startTask(gameType: GameType, difficulty: Difficulty, round = 1): Promise<GameTask> {
+  return post<GameTask>(API_ROUTES.startTask, { gameType, difficulty, round });
 }
 
 export function submitAnswer(answer: GameAnswer): Promise<GameResult> {

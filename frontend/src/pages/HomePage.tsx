@@ -14,8 +14,10 @@ import { colorAccuracy, colorAtDeltaE, randomTargetColor } from '@colormemo/shar
 
 import { PipetteButton } from '../components/PipetteButton/PipetteButton';
 import { ScrollDownButton } from '../components/ScrollDownButton/ScrollDownButton';
+import { GamePreview } from '../features/games/GamePreview';
 import { GAME_CATALOG, STATUS_LABELS } from '../features/games/catalog';
 import { gamePath } from '../routes';
+import { HomeColorWheel } from './HomeColorWheel';
 import './HomePage.css';
 
 export function HomePage() {
@@ -29,8 +31,6 @@ export function HomePage() {
       shown,
       remembered,
       accuracy: Math.round(colorAccuracy(shown, remembered)),
-      // Обложки карточек: переход между двумя настоящими цветами заданий.
-      covers: GAME_CATALOG.map(() => [randomTargetColor(), randomTargetColor()]),
     };
   }, []);
 
@@ -55,18 +55,19 @@ export function HomePage() {
   </div>
 
   <div className="hero__scroll">
-    <ScrollDownButton targetId="home-games" />
+    <ScrollDownButton targetId="home-colors" label="Прокрутить к блоку про оттенки" />
   </div>
 </section>
 
+
+      <HomeColorWheel />
 
       <section className="home__section" id="home-games">
         <h2 className="home__title">Игры</h2>
 
         <ul className="cards">
-          {GAME_CATALOG.map((game, index) => {
+          {GAME_CATALOG.map((game) => {
             const available = game.status !== 'planned';
-            const [from, to] = sample.covers[index];
 
             const body = (
               <>
@@ -77,10 +78,7 @@ export function HomePage() {
 
                 <p className="card__about">{game.description}</p>
 
-                <div
-                  className="card__thumb"
-                  style={{ background: `linear-gradient(135deg, ${from}, ${to})` }}
-                />
+                <GamePreview gameType={game.gameType} />
 
                 <span className="card__play">{available ? 'Играть' : 'Скоро'}</span>
               </>

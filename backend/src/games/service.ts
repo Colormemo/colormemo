@@ -46,8 +46,9 @@ export class GamesService {
     gameType: GameType,
     difficulty: Difficulty,
     userId: string | null,
+    round = 1,
   ): Promise<GameTask> {
-    const { payload, showTimeMs } = generatePayload(gameType, difficulty);
+    const { payload, showTimeMs } = generatePayload(gameType, difficulty, round);
 
     const stored = await this.repo.createTask({
       gameType,
@@ -118,7 +119,7 @@ function toGameTask(stored: StoredTask): GameTask {
   } as GameTask;
 }
 
-function generatePayload(gameType: GameType, difficulty: Difficulty) {
+function generatePayload(gameType: GameType, difficulty: Difficulty, round: number) {
   switch (gameType) {
     case 'COLOR_RECALL': {
       const level = RECALL_LEVELS[difficulty];
@@ -143,7 +144,7 @@ function generatePayload(gameType: GameType, difficulty: Difficulty) {
       return {
         showTimeMs: level.showTimeMs,
         payload: {
-          sequence: makeSequence(level.length, level.minDeltaE),
+          sequence: makeSequence(level.length, level.minDeltaE, Math.random, round, difficulty === 1 ? 84 : 360),
         } as Record<string, unknown>,
       };
     }

@@ -102,14 +102,14 @@ export function useGameSession(gameType: GameType, difficulty: Difficulty): Game
   useEffect(() => clearTimers, [clearTimers]);
 
   /** Запрашивает задание и проводит показ с отсчётом. */
-  const beginRound = useCallback(async () => {
+  const beginRound = useCallback(async (roundNumber: number) => {
     clearTimers();
     setError(null);
     setLastResult(null);
     setPhase('loading');
 
     try {
-      const received = await startTask(gameType, difficulty);
+      const received = await startTask(gameType, difficulty, roundNumber);
 
       currentTask.current = received;
       setTask(received);
@@ -136,7 +136,7 @@ export function useGameSession(gameType: GameType, difficulty: Difficulty): Game
   const start = useCallback(() => {
     setResults([]);
     setRound(1);
-    void beginRound();
+    void beginRound(1);
   }, [beginRound]);
 
   const answer = useCallback(
@@ -176,7 +176,7 @@ export function useGameSession(gameType: GameType, difficulty: Difficulty): Game
     }
 
     setRound((value) => value + 1);
-    void beginRound();
+    void beginRound(round + 1);
   }, [beginRound, round]);
 
   const restart = useCallback(() => {

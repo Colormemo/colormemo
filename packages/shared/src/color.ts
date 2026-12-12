@@ -207,25 +207,43 @@ export function makeChoiceOptions(
  * Последовательность цветов для игры «Воспроизведи последовательность».
  * Цвета гарантированно различимы между собой, иначе задание нерешаемо.
  */
-export function makeSequence(length: number, minDeltaE: number, rnd: Random = Math.random): Hex[] {
-  const sequence: Hex[] = [];
-  let guard = 0;
+export function makeSequence(length: number, minDeltaE: number, rnd: Random = Math.random, round = 1, hueSpan = 360): Hex[] {
+  const hueStep = hueSpan / length;
+  // Соседние раунды смещены на полшага, а каждое задание получает свой сдвиг.
+  const hueOffset = hueSpan < 360
+    ? between(rnd, (round - 1) * 72, round * 72)
+    : ((round - 1) / 2 + between(rnd, -0.24, 0.24)) * hueStep;
+  const roundMinDeltaE = minDeltaE * (1 - (round - 1) * 0.045);
+  const isPastel = (index: number) => (index + round) % 2 === 0;
+  let bestSequence: Hex[] = [];
+  let bestDistance = -Infinity;
 
-  while (sequence.length < length && guard < length * 200) {
-    guard += 1;
-    const candidate = randomTargetColor(rnd);
-    if (sequence.some((c) => deltaE(c, candidate) < minDeltaE)) continue;
-    sequence.push(candidate);
+  for (let attempt = 0; attempt < 120; attempt += 1) {
+    const sequence: Hex[] = [];
+    let nearestDistance = Infinity;
+
+    for (let index = 0; index < length; index += 1) {
+      const hue = hueOffset + index * hueStep + between(rnd, -0.12, 0.12) * hueStep;
+      const candidate = normalizeHex(formatHex({
+        mode: 'hsv',
+        h: hue,
+        s: isPastel(index) ? between(rnd, 0.27, 0.43) : between(rnd, 0.76, 0.96),
+        v: isPastel(index) ? between(rnd, 0.94, 1) : between(rnd, 0.84, 0.98),
+      })!);
+      for (const color of sequence) {
+        nearestDistance = Math.min(nearestDistance, deltaE(color, candidate));
+      }
+      sequence.push(candidate);
+    }
+
+    if (nearestDistance >= roundMinDeltaE) return shuffle(sequence, rnd);
+    if (nearestDistance > bestDistance) {
+      bestDistance = nearestDistance;
+      bestSequence = sequence;
+    }
   }
 
-  // страховка: если подобрать не удалось (слишком большой minDeltaE),
-  // добираем цветами по кругу цветового круга
-  while (sequence.length < length) {
-    const h = (sequence.length * 360) / length;
-    sequence.push(normalizeHex(formatHex({ mode: 'hsl', h, s: 0.7, l: 0.5 })!));
-  }
-
-  return sequence;
+  return shuffle(bestSequence, rnd);
 }
 
 /** Перемешивание массива (алгоритм Фишера — Йетса). */

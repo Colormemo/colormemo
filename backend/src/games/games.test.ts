@@ -52,7 +52,7 @@ test('выдаёт задание «Выбери цвет» с нужным чи
   assert.equal(new Set(options).size, options.length, 'варианты повторяются');
 });
 
-test('выдаёт последовательность различимых цветов', async () => {
+test('выдаёт последовательность различимых близких оттенков', async () => {
   const response = await request(app)
     .post('/api/games/task')
     .send({ gameType: 'COLOR_SEQUENCE', difficulty: 1 })
@@ -64,7 +64,7 @@ test('выдаёт последовательность различимых ц�
   for (let a = 0; a < sequence.length; a += 1) {
     for (let b = a + 1; b < sequence.length; b += 1) {
       assert.ok(
-        colorDifference(sequence[a], sequence[b]) > 14,
+        colorDifference(sequence[a], sequence[b]) > 8,
         `цвета слишком похожи: ${sequence[a]} и ${sequence[b]}`,
       );
     }

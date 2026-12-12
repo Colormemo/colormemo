@@ -14,17 +14,18 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
-import { GAME_TITLES, type GameResult, type GameTask } from '@colormemo/shared';
+import { GAME_TITLES, type GameResult, type GameTask, type GameType } from '@colormemo/shared';
 
 import { useAuth } from '../../auth/AuthContext';
 import { ROUTES } from '../../routes';
+import { GamePreview } from './GamePreview';
 import type { AnswerPayload, GameSession } from './useGameSession';
 
 interface Props {
   session: GameSession;
+  gameType: GameType;
   /** Короткое объяснение правил, видно до начала серии. */
   rules: string;
-  stimulusHint: string;
   answerHint: string;
   renderStimulus: (task: GameTask) => ReactNode;
   renderAnswerForm: (task: GameTask, answer: (payload: AnswerPayload) => void) => ReactNode;
@@ -33,8 +34,8 @@ interface Props {
 
 export function GameScreen({
   session,
+  gameType,
   rules,
-  stimulusHint,
   answerHint,
   renderStimulus,
   renderAnswerForm,
@@ -46,21 +47,15 @@ export function GameScreen({
   const inRound = phase === 'showing' || phase === 'answering' || phase === 'result';
 
   return (
-    <div className="play">
-      {inRound && (
-        <div className="play__progress">
-          <span className="play__round">
-            Раунд {session.round} из {session.totalRounds}
-          </span>
-          <span className="play__score">{session.totalScore} очков</span>
-        </div>
-      )}
+    <>
+      {inRound && <span className="game-pill">Счёт: {session.totalScore}</span>}
 
       {session.error && <p className="notice notice--error">{session.error}</p>}
 
       {phase === 'idle' && (
         <div className="play__intro">
           <p className="play__rules">{rules}</p>
+          <GamePreview gameType={gameType} instruction />
           <p className="play__meta">
             {session.totalRounds} заданий подряд, в конце — средняя точность за серию.
             {!user && ' Результаты сохраняются только у вошедших в аккаунт.'}
@@ -71,25 +66,25 @@ export function GameScreen({
         </div>
       )}
 
-      {phase === 'loading' && <p className="play__hint">Загрузка…</p>}
-
       {phase === 'showing' && task && (
-        <div className="play__stage">
-          <p className="play__hint">{stimulusHint}</p>
+        <div className="game-panel">
+          <span className="game-pill game-round">Раунд {session.round} из {session.totalRounds}</span>
           {renderStimulus(task)}
           <Countdown msLeft={session.msLeft} totalMs={task.showTimeMs} />
         </div>
       )}
 
       {phase === 'answering' && task && (
-        <div className="play__stage">
+        <div className="game-panel">
+          <span className="game-pill game-round">Раунд {session.round} из {session.totalRounds}</span>
           <p className="play__hint">{answerHint}</p>
           {renderAnswerForm(task, session.answer)}
         </div>
       )}
 
       {phase === 'result' && lastResult && (
-        <div className="play__stage">
+        <div className="game-panel">
+          <span className="game-pill game-round">Раунд {session.round} из {session.totalRounds}</span>
           <div className="verdict">
             <span className="verdict__value">{lastResult.accuracy}%</span>
             <span className="verdict__label">
@@ -101,13 +96,17 @@ export function GameScreen({
           {renderComparison(lastResult)}
 
           <button type="button" className="button" onClick={session.next}>
-            {session.round >= session.totalRounds ? 'Итоги' : 'Дальше'}
+            {session.round >= session.totalRounds ? 'Итоги' : 'Раунд ' + (session.round + 1)}
           </button>
         </div>
       )}
 
-      {phase === 'finished' && <Summary session={session} />}
-    </div>
+      {phase === 'finished' && (
+        <div className="game-panel">
+          <Summary session={session} />
+        </div>
+      )}
+    </>
   );
 }
 
@@ -158,12 +157,12 @@ function Summary({ session }: { session: GameSession }) {
       </ol>
 
       <div className="summary__actions">
-        <button type="button" className="button" onClick={session.start}>
-          Сыграть ещё
-        </button>
         <Link to={ROUTES.games} className="button button--quiet">
-          Другая игра
+          К списку игр
         </Link>
+        <button type="button" className="button" onClick={session.start}>
+          Пройти ещё раз
+        </button>
       </div>
 
       {user ? (

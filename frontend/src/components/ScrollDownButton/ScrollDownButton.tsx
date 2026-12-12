@@ -4,9 +4,10 @@ import './ScrollDownButton.css';
 
 interface ScrollDownButtonProps {
   targetId: string;
+  label: string;
 }
 
-export function ScrollDownButton({ targetId }: ScrollDownButtonProps) {
+export function ScrollDownButton({ targetId, label }: ScrollDownButtonProps) {
   const handleClick = () => {
     const target = document.getElementById(targetId);
 
@@ -27,7 +28,7 @@ export function ScrollDownButton({ targetId }: ScrollDownButtonProps) {
       type="button"
       className="scroll-down-button"
       onClick={handleClick}
-      aria-label="Прокрутить к разделу игр"
+      aria-label={label}
     >
       <img
         className="scroll-down-button__icon"

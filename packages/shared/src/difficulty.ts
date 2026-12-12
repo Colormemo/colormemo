@@ -57,8 +57,8 @@ export const CHOICE_LEVELS: Record<Difficulty, ChoiceParams> = {
 };
 
 export const SEQUENCE_LEVELS: Record<Difficulty, SequenceParams> = {
-  1: { showTimeMs: 5000, length: 4, minDeltaE: 25 },
-  2: { showTimeMs: 7000, length: 6, minDeltaE: 20 },
+  1: { showTimeMs: 7000, length: 4, minDeltaE: 16 },
+  2: { showTimeMs: 10000, length: 6, minDeltaE: 20 },
   3: { showTimeMs: 600, length: 5, minDeltaE: 15 },
   4: { showTimeMs: 450, length: 6, minDeltaE: 12 },
   5: { showTimeMs: 350, length: 7, minDeltaE: 10 },

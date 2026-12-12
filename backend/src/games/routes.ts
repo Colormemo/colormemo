@@ -6,7 +6,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 
-import { MAX_DIFFICULTY, GAME_TYPES, type Difficulty, type GameType } from '@colormemo/shared';
+import { MAX_DIFFICULTY, ROUNDS_PER_SESSION, GAME_TYPES, type Difficulty, type GameType } from '@colormemo/shared';
 
 import { currentUserId } from '../auth/session';
 import type { GamesService } from './service';
@@ -17,6 +17,7 @@ const hex = z
   .transform((value) => value.toLowerCase());
 
 const startTaskSchema = z.object({
+  round: z.number().int().min(1).max(ROUNDS_PER_SESSION).default(1),
   gameType: z.enum(GAME_TYPES),
   // Верхнюю границу держим по MAX_DIFFICULTY: пока план-минимум, недоступные
   // уровни нельзя получить, подправив запрос вручную.
@@ -46,6 +47,7 @@ export function gamesRouter(games: GamesService): Router {
         body.gameType as GameType,
         body.difficulty as Difficulty,
         currentUserId(req),
+        body.round,
       );
       res.json(task);
     } catch (error) {

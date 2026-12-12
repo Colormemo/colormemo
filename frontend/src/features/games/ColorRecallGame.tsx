@@ -28,13 +28,13 @@ export function ColorRecallGame({ session }: { session: GameSession }) {
   return (
     <GameScreen
       session={session}
+      gameType="COLOR_RECALL"
       rules="Цвет появится на несколько секунд. Запомните его и соберите заново — чем ближе оттенок, тем выше точность."
-      stimulusHint="Запоминайте цвет"
       answerHint="Соберите тот же цвет"
       renderStimulus={(task) => <Stimulus task={task} />}
       renderAnswerForm={(task, answer) => <Picker key={task.attemptId} onAnswer={answer} />}
       renderComparison={(result) => (
-        <div className="compare">
+        <div className="compare compare--joined">
           <figure className="compare__item">
             <div className="compare__chip" style={{ background: result.correct.color }} />
             <figcaption className="compare__label">было {result.correct.color}</figcaption>

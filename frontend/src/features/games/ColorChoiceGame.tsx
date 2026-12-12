@@ -20,8 +20,8 @@ export function ColorChoiceGame({ session }: { session: GameSession }) {
   return (
     <GameScreen
       session={session}
+      gameType="COLOR_CHOICE"
       rules="Цвет появится на несколько секунд. Затем найдите его среди похожих оттенков — засчитывается только точное попадание."
-      stimulusHint="Запоминайте цвет"
       answerHint="Какой из них вы видели?"
       renderStimulus={(task) => <Stimulus task={task} />}
       renderAnswerForm={(task, answer) => <Options task={task} onAnswer={answer} />}

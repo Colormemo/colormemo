@@ -7,24 +7,16 @@
  * и отдаёт её экрану игры.
  */
 
-import { Link, useParams } from 'react-router-dom';
-
-import { MAX_DIFFICULTY, type Difficulty } from '@colormemo/shared';
+import { useParams } from 'react-router-dom';
 
 import { ColorChoiceGame } from '../features/games/ColorChoiceGame';
 import { ColorRecallGame } from '../features/games/ColorRecallGame';
+import { ColorSequenceGame } from '../features/games/ColorSequenceGame';
 import { findGameBySlug } from '../features/games/catalog';
 import { useGameSession } from '../features/games/useGameSession';
 import { useDifficulty } from '../features/games/useDifficulty';
-import { ROUTES } from '../routes';
+import { GameFrame, GameLevels } from '../features/games/GameFrame';
 import { NotFoundPage } from './NotFoundPage';
-
-const LEVELS = Array.from({ length: MAX_DIFFICULTY }, (_, index) => (index + 1) as Difficulty);
-
-const LEVEL_NAMES: Record<number, string> = {
-  1: 'обычный',
-  2: 'сложный',
-};
 
 export function GamePage() {
   const { gameSlug } = useParams();
@@ -39,44 +31,31 @@ export function GamePage() {
 
   if (!game || game.status === 'planned') return <NotFoundPage />;
 
-  // Пока идёт серия, уровень менять нельзя: иначе средняя точность за серию
-  // окажется собрана из заданий разной сложности и ничего не будет значить.
-  const levelsLocked = session.phase !== 'idle' && session.phase !== 'finished';
+  if (game.gameType === 'COLOR_SEQUENCE') {
+    return <ColorSequenceGame session={session} difficulty={difficulty} setDifficulty={setDifficulty} />;
+  }
+
+  const titles = {
+    idle: game.title,
+    loading: 'Загрузка…',
+    showing: 'Запомните цвет',
+    answering: game.gameType === 'COLOR_CHOICE' ? 'Выберите цвет' : 'Подберите цвет',
+    result: 'Результат',
+    finished: 'Итоговый счёт',
+  };
+  const intro = session.phase === 'idle';
 
   return (
-    <section className="page">
-      <Link to={ROUTES.games} className="back">
-        ← Все игры
-      </Link>
-
-      <header className="page__head">
-        <h1>{game.title}</h1>
-        <p className="page__lead">{game.description}</p>
-      </header>
-
-      <div className="levels" role="group" aria-label="Уровень сложности">
-        <span className="levels__label">Сложность</span>
-        {LEVELS.map((level) => (
-          <button
-            key={level}
-            type="button"
-            className={level === difficulty ? 'levels__item levels__item--on' : 'levels__item'}
-            onClick={() => setDifficulty(level)}
-            disabled={levelsLocked}
-            aria-pressed={level === difficulty}
-          >
-            {LEVEL_NAMES[level] ?? level}
-          </button>
-        ))}
-      </div>
-
-      {levelsLocked && <p className="levels__note">Уровень можно сменить после серии.</p>}
-
+    <GameFrame title={titles[session.phase]} intro={intro}>
+      {intro && <GameLevels difficulty={difficulty} setDifficulty={setDifficulty} />}
       {game.gameType === 'COLOR_CHOICE' ? (
         <ColorChoiceGame session={session} />
       ) : (
         <ColorRecallGame session={session} />
       )}
-    </section>
+      {session.phase === 'finished' && (
+        <GameLevels difficulty={difficulty} setDifficulty={setDifficulty} />
+      )}
+    </GameFrame>
   );
 }

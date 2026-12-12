@@ -6,23 +6,15 @@
  * когда она появится.
  */
 
-import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 
-import { randomTargetColor } from '@colormemo/shared';
-
+import { GamePreview } from '../features/games/GamePreview';
 import { GAME_CATALOG, STATUS_LABELS } from '../features/games/catalog';
 import { gamePath } from '../routes';
 
 export function GamesPage() {
-  // Обложки — настоящие цвета заданий, а не картинки из заготовки.
-  const covers = useMemo(
-    () => GAME_CATALOG.map(() => [randomTargetColor(), randomTargetColor()]),
-    [],
-  );
-
   return (
-    <section className="page">
+    <section className="page page--games">
       <header className="page__head">
         <h1>Игры</h1>
         <p className="page__lead">
@@ -32,9 +24,8 @@ export function GamesPage() {
       </header>
 
       <ul className="cards">
-        {GAME_CATALOG.map((game, index) => {
+        {GAME_CATALOG.map((game) => {
           const available = game.status !== 'planned';
-          const [from, to] = covers[index];
 
           const body = (
             <>
@@ -45,10 +36,7 @@ export function GamesPage() {
 
               <p className="card__about">{game.description}</p>
 
-              <div
-                className="card__thumb"
-                style={{ background: `linear-gradient(135deg, ${from}, ${to})` }}
-              />
+              <GamePreview gameType={game.gameType} />
 
               <span className="card__play">{available ? 'Играть' : 'Скоро'}</span>
             </>
