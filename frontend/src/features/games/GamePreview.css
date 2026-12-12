@@ -1,0 +1,15 @@
+.game-preview {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #efedf9;
+}
+
+.game-preview--instruction {
+  width: min(100%, 380px);
+}
+
+.game-preview > svg {
+  display: block;
+}

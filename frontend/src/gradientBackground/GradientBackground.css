@@ -1,0 +1,173 @@
+
+/* --- Анимированный фон главной страницы --- */
+
+.gradient-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+  z-index: 0;
+
+  background: #0648a5;
+}
+
+/* Общие свойства цветовых областей */
+
+.gradient-background__blob {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+
+  border-radius: 50%;
+  filter: blur(135px);
+
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+}
+
+/* Фиолетовый — нижняя левая часть */
+
+.gradient-background__blob--purple {
+  background: #591c87;
+  top: 10%;
+  left: -65%;
+
+  animation-name: gradient-drift-one;
+  animation-duration: 40s;
+}
+
+/* Коралловый — верхняя левая часть */
+
+.gradient-background__blob--coral {
+  background: #ff6b78;
+  top: -65%;
+  left: -48%;
+
+  animation-name: gradient-drift-two;
+  animation-duration: 35s;
+}
+
+/* Персиковый — верхняя центральная часть */
+
+.gradient-background__blob--peach {
+  background: #ffa276;
+  top: -78%;
+  left: -10%;
+
+  animation-name: gradient-drift-three;
+  animation-duration: 40s;
+}
+
+/* Золотисто-жёлтый — центральная часть */
+
+.gradient-background__blob--yellow {
+  background: #ffd36a;
+  top: -48%;
+  left: 15%;
+
+  animation-name: gradient-drift-one;
+  animation-duration: 36s;
+}
+
+/* Салатовый — правая верхняя часть */
+
+.gradient-background__blob--green {
+  background: #9cf477;
+  top: -42%;
+  left: 74%;
+
+  animation-name: gradient-drift-two;
+  animation-duration: 39s;
+}
+
+/* Бирюзовый — нижняя правая часть */
+
+.gradient-background__blob--turquoise {
+  background: #009c91;
+  top: 50%;
+  left: 36%;
+
+  animation-name: gradient-drift-three;
+  animation-duration: 37s;
+}
+
+/* Кремовый — мягкая светлая область сверху */
+
+.gradient-background__blob--cream {
+  background: #ffe5a1;
+  top: -82%;
+  left: 24%;
+
+  animation-name: gradient-drift-two;
+  animation-duration: 40s;
+}
+
+/* --- Траектории движения --- */
+
+
+@keyframes gradient-drift-one {
+  0% {
+    transform: translate(-15%, -10%) scale(1);
+  }
+
+  50% {
+    transform: translate(30%, 30%) scale(1.12);
+  }
+
+  100% {
+    transform: translate(-10%, 15%) scale(0.98);
+  }
+}
+
+@keyframes gradient-drift-two {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate(-30%, 20%) scale(1.08);
+  }
+
+  100% {
+    transform: translate(20%, -15%) scale(1.15);
+  }
+}
+
+@keyframes gradient-drift-three {
+  0% {
+    transform: translate(10%, -15%) scale(1);
+  }
+
+  50% {
+    transform: translate(-20%, -30%) scale(1.1);
+  }
+
+  100% {
+    transform: translate(30%, 25%) scale(1.05);
+  }
+}
+
+
+/* --- Адаптация для мобильных устройств --- */
+
+@media (max-width: 560px) {
+  .gradient-background__blob {
+    filter: blur(65px);
+    width: 130%;
+  }
+}
+
+/* --- Поддержка уменьшенного движения --- */
+
+@media (prefers-reduced-motion: reduce) {
+  .gradient-background__blob {
+    animation: none;
+  }
+}

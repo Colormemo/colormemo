@@ -52,19 +52,19 @@ test('выдаёт задание «Выбери цвет» с нужным чи
   assert.equal(new Set(options).size, options.length, 'варианты повторяются');
 });
 
-test('выдаёт последовательность различимых цветов', async () => {
+test('выдаёт последовательность различимых близких оттенков', async () => {
   const response = await request(app)
     .post('/api/games/task')
     .send({ gameType: 'COLOR_SEQUENCE', difficulty: 1 })
     .expect(200);
 
   const sequence: string[] = response.body.sequence;
-  assert.equal(sequence.length, 3);
+  assert.equal(sequence.length, 4);
 
   for (let a = 0; a < sequence.length; a += 1) {
     for (let b = a + 1; b < sequence.length; b += 1) {
       assert.ok(
-        colorDifference(sequence[a], sequence[b]) > 14,
+        colorDifference(sequence[a], sequence[b]) > 8,
         `цвета слишком похожи: ${sequence[a]} и ${sequence[b]}`,
       );
     }
@@ -215,18 +215,19 @@ test('частичный зачёт в последовательности: п�
     .expect(200);
 
   const sequence: string[] = task.body.sequence;
-  const swapped = [sequence[1], sequence[0], sequence[2]];
+  const swapped = [
+  sequence[1],
+  sequence[0],
+  ...sequence.slice(2),
+];
 
   const result = await request(app)
     .post('/api/games/answer')
     .send({ taskId: task.body.attemptId, pickedSequence: swapped, responseTimeMs: 2000 })
     .expect(200);
 
-  // один цвет из трёх на своём месте
-  assert.ok(
-    result.body.accuracy > 30 && result.body.accuracy < 40,
-    `получили ${result.body.accuracy}`,
-  );
+  // Два цвета из четырёх находятся на своих местах.
+    assert.equal(result.body.accuracy, 50);
 });
 
 test('неизвестная ручка API отвечает JSON, а не страницей', async () => {

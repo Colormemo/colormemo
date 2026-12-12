@@ -33,6 +33,7 @@ export interface AuthResponse {
 // --- Игровая сессия --------------------------------------------------------
 
 export interface StartTaskRequest {
+  round?: number;
   gameType: GameType;
   difficulty: Difficulty;
 }

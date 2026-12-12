@@ -12,8 +12,12 @@ import { Link } from 'react-router-dom';
 
 import { colorAccuracy, colorAtDeltaE, randomTargetColor } from '@colormemo/shared';
 
+import { PipetteButton } from '../components/PipetteButton/PipetteButton';
+import { ScrollDownButton } from '../components/ScrollDownButton/ScrollDownButton';
+import { GamePreview } from '../features/games/GamePreview';
 import { GAME_CATALOG, STATUS_LABELS } from '../features/games/catalog';
-import { ROUTES, gamePath } from '../routes';
+import { gamePath } from '../routes';
+import { HomeColorWheel } from './HomeColorWheel';
 import './HomePage.css';
 
 export function HomePage() {
@@ -27,35 +31,43 @@ export function HomePage() {
       shown,
       remembered,
       accuracy: Math.round(colorAccuracy(shown, remembered)),
-      // Обложки карточек: переход между двумя настоящими цветами заданий.
-      covers: GAME_CATALOG.map(() => [randomTargetColor(), randomTargetColor()]),
     };
   }, []);
 
   return (
     <div className="home">
-      <section className="hero">
-        <h1 className="hero__title">
-          Сколько цветов сможешь угадать <span className="hero__you">ты</span>?
-        </h1>
+      
+<section className="hero">
+  <div className="hero__content">
+    <div className="hero__heading">
+      <h1 className="hero__title">ColorMemo</h1>
 
-        <p className="hero__text">
-          Короткие задания на память и различение оттенков. Две минуты, результат в процентах, и
-          видно, в какую сторону вы промахиваетесь.
-        </p>
+      <div className="hero__action">
+        <PipetteButton />
+      </div>
+    </div>
 
-        <Link to={ROUTES.games} className="button">
-          Начать игру
-        </Link>
-      </section>
+    <p className="hero__text">
+      Короткие игры на цветовую память и различение оттенков
+      <br />
+      За две минуты узнайте, насколько точно вы воспринимаете и запоминаете цвета
+    </p>
+  </div>
 
-      <section className="home__section">
+  <div className="hero__scroll">
+    <ScrollDownButton targetId="home-colors" label="Прокрутить к блоку про оттенки" />
+  </div>
+</section>
+
+
+      <HomeColorWheel />
+
+      <section className="home__section" id="home-games">
         <h2 className="home__title">Игры</h2>
 
         <ul className="cards">
-          {GAME_CATALOG.map((game, index) => {
+          {GAME_CATALOG.map((game) => {
             const available = game.status !== 'planned';
-            const [from, to] = sample.covers[index];
 
             const body = (
               <>
@@ -66,10 +78,7 @@ export function HomePage() {
 
                 <p className="card__about">{game.description}</p>
 
-                <div
-                  className="card__thumb"
-                  style={{ background: `linear-gradient(135deg, ${from}, ${to})` }}
-                />
+                <GamePreview gameType={game.gameType} />
 
                 <span className="card__play">{available ? 'Играть' : 'Скоро'}</span>
               </>

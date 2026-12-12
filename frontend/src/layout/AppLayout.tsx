@@ -5,9 +5,10 @@
  * в одном месте, а не на каждом экране.
  */
 
-import { Link, NavLink, Outlet } from 'react-router-dom';
+import { Link, NavLink, Outlet, useMatch, useLocation } from 'react-router-dom';
 
 import { useAuth } from '../auth/AuthContext';
+import { GradientBackground } from '../gradientBackground/GradientBackground';
 import { ROUTES } from '../routes';
 
 const NAV_ITEMS = [
@@ -18,10 +19,16 @@ const NAV_ITEMS = [
 
 export function AppLayout() {
   const { user, loading, logout } = useAuth();
+  const location = useLocation();
+  const isHomePage = location.pathname === ROUTES.home;
+
+  const gameMatch = useMatch(ROUTES.gamePattern);
 
   return (
-    <div className="app">
-      <header className="header">
+  <div className={isHomePage ? 'app app--home' : 'app'}>
+    {isHomePage && <GradientBackground />}
+
+    {!gameMatch && <header className="header">
         <NavLink to={ROUTES.home} className="logo">
           ColorMemo
         </NavLink>
@@ -63,7 +70,7 @@ export function AppLayout() {
               </NavLink>
             </div>
           ))}
-      </header>
+      </header>}
 
       <main className="content">
         <Outlet />
