@@ -53,7 +53,10 @@ export function HomeColorWheel() {
       const scrollRotation = reducedMotion.matches ? 0 : (entrance - 1) * 120 + progress * 360;
       const rotation = manualRotation.current + scrollRotation;
 
-      block.style.setProperty('--wheel-scale', String((0.42 + entrance * 0.58) * (1 - 0.85 * collapse)));
+      block.style.setProperty(
+        '--wheel-scale',
+        String((0.42 + entrance * 0.58) * (1 - 0.85 * collapse)),
+      );
       block.style.setProperty('--wheel-opacity', String(entrance * (1 - collapse)));
       block.style.setProperty('--wheel-visibility', leaving === 1 ? 'hidden' : 'visible');
       block.style.setProperty('--wheel-rotation', `${rotation}deg`);
@@ -99,7 +102,7 @@ export function HomeColorWheel() {
   function moveDrag(event: PointerEvent<HTMLButtonElement>) {
     if (drag.current?.pointerId !== event.pointerId) return;
     const angle = pointerAngle(event);
-    rotateBy((angle - drag.current.angle) * 180 / Math.PI);
+    rotateBy(((angle - drag.current.angle) * 180) / Math.PI);
     drag.current.angle = angle;
   }
 

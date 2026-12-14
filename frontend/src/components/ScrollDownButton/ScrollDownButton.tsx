@@ -1,4 +1,3 @@
-
 import arrowIcon from './ArrowDown.svg';
 import './ScrollDownButton.css';
 
@@ -13,9 +12,7 @@ export function ScrollDownButton({ targetId, label }: ScrollDownButtonProps) {
 
     if (!target) return;
 
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     target.scrollIntoView({
       behavior: reducedMotion ? 'instant' : 'smooth',
@@ -24,18 +21,8 @@ export function ScrollDownButton({ targetId, label }: ScrollDownButtonProps) {
   };
 
   return (
-    <button
-      type="button"
-      className="scroll-down-button"
-      onClick={handleClick}
-      aria-label={label}
-    >
-      <img
-        className="scroll-down-button__icon"
-        src={arrowIcon}
-        alt=""
-        aria-hidden="true"
-      />
+    <button type="button" className="scroll-down-button" onClick={handleClick} aria-label={label}>
+      <img className="scroll-down-button__icon" src={arrowIcon} alt="" aria-hidden="true" />
     </button>
   );
 }

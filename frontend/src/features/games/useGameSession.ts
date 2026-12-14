@@ -102,36 +102,39 @@ export function useGameSession(gameType: GameType, difficulty: Difficulty): Game
   useEffect(() => clearTimers, [clearTimers]);
 
   /** Запрашивает задание и проводит показ с отсчётом. */
-  const beginRound = useCallback(async (roundNumber: number) => {
-    clearTimers();
-    setError(null);
-    setLastResult(null);
-    setPhase('loading');
+  const beginRound = useCallback(
+    async (roundNumber: number) => {
+      clearTimers();
+      setError(null);
+      setLastResult(null);
+      setPhase('loading');
 
-    try {
-      const received = await startTask(gameType, difficulty, roundNumber);
+      try {
+        const received = await startTask(gameType, difficulty, roundNumber);
 
-      currentTask.current = received;
-      setTask(received);
-      setMsLeft(received.showTimeMs);
-      setPhase('showing');
+        currentTask.current = received;
+        setTask(received);
+        setMsLeft(received.showTimeMs);
+        setPhase('showing');
 
-      const tick = window.setInterval(() => {
-        setMsLeft((left) => Math.max(0, left - 100));
-      }, 100);
-      timers.current.push(tick);
+        const tick = window.setInterval(() => {
+          setMsLeft((left) => Math.max(0, left - 100));
+        }, 100);
+        timers.current.push(tick);
 
-      const hide = window.setTimeout(() => {
-        window.clearInterval(tick);
-        answerStartedAt.current = performance.now();
-        setPhase('answering');
-      }, received.showTimeMs);
-      timers.current.push(hide);
-    } catch (e) {
-      setError(messageOf(e, 'Не удалось получить задание'));
-      setPhase('idle');
-    }
-  }, [clearTimers, difficulty, gameType]);
+        const hide = window.setTimeout(() => {
+          window.clearInterval(tick);
+          answerStartedAt.current = performance.now();
+          setPhase('answering');
+        }, received.showTimeMs);
+        timers.current.push(hide);
+      } catch (e) {
+        setError(messageOf(e, 'Не удалось получить задание'));
+        setPhase('idle');
+      }
+    },
+    [clearTimers, difficulty, gameType],
+  );
 
   const start = useCallback(() => {
     setResults([]);

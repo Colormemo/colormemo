@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { shuffle, type Hex } from '@colormemo/shared';
 
@@ -24,39 +23,25 @@ function createCards(sequence: readonly Hex[]): ColorCard[] {
 
   const mixed = shuffle(original);
 
-  const sameOrder = mixed.every(
-    (card, index) => card.color === original[index].color,
-  );
+  const sameOrder = mixed.every((card, index) => card.color === original[index].color);
 
   if (sameOrder && mixed.length > 1) {
-    const differentIndex = mixed.findIndex(
-      (card) => card.color !== mixed[0].color,
-    );
+    const differentIndex = mixed.findIndex((card) => card.color !== mixed[0].color);
 
     if (differentIndex > 0) {
-      [mixed[0], mixed[differentIndex]] = [
-        mixed[differentIndex],
-        mixed[0],
-      ];
+      [mixed[0], mixed[differentIndex]] = [mixed[differentIndex], mixed[0]];
     }
   }
 
   return mixed;
 }
 
-export function SequenceCards({
-  sequence,
-  onAnswer,
-}: SequenceCardsProps) {
-  const [cards, setCards] = useState<ColorCard[]>(
-    () => createCards(sequence),
-  );
+export function SequenceCards({ sequence, onAnswer }: SequenceCardsProps) {
+  const [cards, setCards] = useState<ColorCard[]>(() => createCards(sequence));
 
-  const [draggedIndex, setDraggedIndex] =
-    useState<number | null>(null);
+  const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
 
-  const [selectedIndex, setSelectedIndex] =
-    useState<number | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
 
   function swapCards(from: number, to: number) {
     if (from === to) return;
@@ -64,10 +49,7 @@ export function SequenceCards({
     setCards((previous) => {
       const next = [...previous];
 
-      [next[from], next[to]] = [
-        next[to],
-        next[from],
-      ];
+      [next[from], next[to]] = [next[to], next[from]];
 
       return next;
     });
@@ -98,13 +80,11 @@ export function SequenceCards({
             draggable
             className={[
               'sequence-card',
-              selectedIndex === index
-                ? 'sequence-card--selected'
-                : '',
-              draggedIndex === index
-                ? 'sequence-card--dragging'
-                : '',
-            ].filter(Boolean).join(' ')}
+              selectedIndex === index ? 'sequence-card--selected' : '',
+              draggedIndex === index ? 'sequence-card--dragging' : '',
+            ]
+              .filter(Boolean)
+              .join(' ')}
             aria-label={`Карточка ${index + 1}`}
             aria-pressed={selectedIndex === index}
             onClick={() => selectCard(index)}
@@ -113,10 +93,7 @@ export function SequenceCards({
               setDraggedIndex(index);
 
               event.dataTransfer.effectAllowed = 'move';
-              event.dataTransfer.setData(
-                'text/plain',
-                String(index),
-              );
+              event.dataTransfer.setData('text/plain', String(index));
             }}
             onDragOver={(event) => {
               event.preventDefault();
@@ -136,15 +113,9 @@ export function SequenceCards({
               setDraggedIndex(null);
             }}
           >
-            <span
-              className="sequence-card__color"
-              style={{ backgroundColor: card.color }}
-            />
+            <span className="sequence-card__color" style={{ backgroundColor: card.color }} />
 
-            <span
-              className="sequence-card__handle"
-              aria-hidden="true"
-            >
+            <span className="sequence-card__handle" aria-hidden="true">
               {Array.from({ length: 6 }, (_, dot) => (
                 <span key={dot} />
               ))}
@@ -154,8 +125,7 @@ export function SequenceCards({
       </div>
 
       <p className="sequence-answer__hint">
-        Перетащите карточки или нажмите на две
-        карточки, чтобы поменять их местами.
+        Перетащите карточки или нажмите на две карточки, чтобы поменять их местами.
       </p>
 
       <button

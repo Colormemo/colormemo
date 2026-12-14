@@ -25,52 +25,54 @@ export function AppLayout() {
   const gameMatch = useMatch(ROUTES.gamePattern);
 
   return (
-  <div className={isHomePage ? 'app app--home' : 'app'}>
-    {isHomePage && <GradientBackground />}
+    <div className={isHomePage ? 'app app--home' : 'app'}>
+      {isHomePage && <GradientBackground />}
 
-    {!gameMatch && <header className="header">
-        <NavLink to={ROUTES.home} className="logo">
-          ColorMemo
-        </NavLink>
+      {!gameMatch && (
+        <header className="header">
+          <NavLink to={ROUTES.home} className="logo">
+            ColorMemo
+          </NavLink>
 
-        <nav className="nav">
-          {NAV_ITEMS.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) => (isActive ? 'nav__link nav__link--on' : 'nav__link')}
-            >
-              {item.label}
-            </NavLink>
-          ))}
-        </nav>
+          <nav className="nav">
+            {NAV_ITEMS.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                className={({ isActive }) => (isActive ? 'nav__link nav__link--on' : 'nav__link')}
+              >
+                {item.label}
+              </NavLink>
+            ))}
+          </nav>
 
-        {/*
+          {/*
           Пока сессия не проверена, место под учётную запись держим пустым:
           иначе при каждой перезагрузке на долю секунды мигает «Войти»,
           даже если человек вошёл.
         */}
-        {!loading &&
-          (user ? (
-            <div className="account">
-              <Link to={ROUTES.profile} className="account__name">
-                {user.login}
-              </Link>
-              <button type="button" className="account__exit" onClick={() => void logout()}>
-                Выйти
-              </button>
-            </div>
-          ) : (
-            <div className="account">
-              <NavLink to={ROUTES.login} className="nav__link">
-                Войти
-              </NavLink>
-              <NavLink to={ROUTES.register} className="account__cta">
-                Регистрация
-              </NavLink>
-            </div>
-          ))}
-      </header>}
+          {!loading &&
+            (user ? (
+              <div className="account">
+                <Link to={ROUTES.profile} className="account__name">
+                  {user.login}
+                </Link>
+                <button type="button" className="account__exit" onClick={() => void logout()}>
+                  Выйти
+                </button>
+              </div>
+            ) : (
+              <div className="account">
+                <NavLink to={ROUTES.login} className="nav__link">
+                  Войти
+                </NavLink>
+                <NavLink to={ROUTES.register} className="account__cta">
+                  Регистрация
+                </NavLink>
+              </div>
+            ))}
+        </header>
+      )}
 
       <main className="content">
         <Outlet />

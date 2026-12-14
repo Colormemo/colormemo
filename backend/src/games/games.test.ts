@@ -215,11 +215,7 @@ test('частичный зачёт в последовательности: п�
     .expect(200);
 
   const sequence: string[] = task.body.sequence;
-  const swapped = [
-  sequence[1],
-  sequence[0],
-  ...sequence.slice(2),
-];
+  const swapped = [sequence[1], sequence[0], ...sequence.slice(2)];
 
   const result = await request(app)
     .post('/api/games/answer')
@@ -227,7 +223,7 @@ test('частичный зачёт в последовательности: п�
     .expect(200);
 
   // Два цвета из четырёх находятся на своих местах.
-    assert.equal(result.body.accuracy, 50);
+  assert.equal(result.body.accuracy, 50);
 });
 
 test('неизвестная ручка API отвечает JSON, а не страницей', async () => {

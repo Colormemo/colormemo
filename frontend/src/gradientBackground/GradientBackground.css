@@ -1,4 +1,3 @@
-
 /* --- Анимированный фон главной страницы --- */
 
 .gradient-background {
@@ -111,7 +110,6 @@
 
 /* --- Траектории движения --- */
 
-
 @keyframes gradient-drift-one {
   0% {
     transform: translate(-15%, -10%) scale(1);
@@ -153,7 +151,6 @@
     transform: translate(30%, 25%) scale(1.05);
   }
 }
-
 
 /* --- Адаптация для мобильных устройств --- */
 

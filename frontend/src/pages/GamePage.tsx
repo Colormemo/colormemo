@@ -32,7 +32,9 @@ export function GamePage() {
   if (!game || game.status === 'planned') return <NotFoundPage />;
 
   if (game.gameType === 'COLOR_SEQUENCE') {
-    return <ColorSequenceGame session={session} difficulty={difficulty} setDifficulty={setDifficulty} />;
+    return (
+      <ColorSequenceGame session={session} difficulty={difficulty} setDifficulty={setDifficulty} />
+    );
   }
 
   const titles = {

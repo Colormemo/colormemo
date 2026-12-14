@@ -42,11 +42,11 @@ export const GAME_CATALOG: GameCard[] = [
   },
   {
     slug: 'repeat-sequence',
-  gameType: GAME_SLUGS['repeat-sequence'],
-  title: GAME_TITLES.COLOR_SEQUENCE,
-  description: 'Запомните порядок цветов и повторите его',
-  status: 'ready',
-  required: false,
+    gameType: GAME_SLUGS['repeat-sequence'],
+    title: GAME_TITLES.COLOR_SEQUENCE,
+    description: 'Запомните порядок цветов и повторите его',
+    status: 'ready',
+    required: false,
   },
 ];
 

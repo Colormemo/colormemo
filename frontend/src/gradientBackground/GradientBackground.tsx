@@ -1,4 +1,3 @@
-
 import './GradientBackground.css';
 
 export function GradientBackground() {
