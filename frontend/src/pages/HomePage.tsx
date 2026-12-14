@@ -36,29 +36,27 @@ export function HomePage() {
 
   return (
     <div className="home">
-      
-<section className="hero">
-  <div className="hero__content">
-    <div className="hero__heading">
-      <h1 className="hero__title">ColorMemo</h1>
+      <section className="hero">
+        <div className="hero__content">
+          <div className="hero__heading">
+            <h1 className="hero__title">ColorMemo</h1>
 
-      <div className="hero__action">
-        <PipetteButton />
-      </div>
-    </div>
+            <div className="hero__action">
+              <PipetteButton />
+            </div>
+          </div>
 
-    <p className="hero__text">
-      Короткие игры на цветовую память и различение оттенков
-      <br />
-      За две минуты узнайте, насколько точно вы воспринимаете и запоминаете цвета
-    </p>
-  </div>
+          <p className="hero__text">
+            Короткие игры на цветовую память и различение оттенков
+            <br />
+            За две минуты узнайте, насколько точно вы воспринимаете и запоминаете цвета
+          </p>
+        </div>
 
-  <div className="hero__scroll">
-    <ScrollDownButton targetId="home-colors" label="Прокрутить к блоку про оттенки" />
-  </div>
-</section>
-
+        <div className="hero__scroll">
+          <ScrollDownButton targetId="home-colors" label="Прокрутить к блоку про оттенки" />
+        </div>
+      </section>
 
       <HomeColorWheel />
 

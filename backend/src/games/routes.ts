@@ -6,7 +6,13 @@
 import { Router } from 'express';
 import { z } from 'zod';
 
-import { MAX_DIFFICULTY, ROUNDS_PER_SESSION, GAME_TYPES, type Difficulty, type GameType } from '@colormemo/shared';
+import {
+  MAX_DIFFICULTY,
+  ROUNDS_PER_SESSION,
+  GAME_TYPES,
+  type Difficulty,
+  type GameType,
+} from '@colormemo/shared';
 
 import { currentUserId } from '../auth/session';
 import type { GamesService } from './service';

@@ -39,43 +39,45 @@ export function GamePreview({
     let disposed = false;
     let cleanup: (() => void) | undefined;
 
-    void import('lottie-web/build/player/lottie_light').then(({ default: lottie }) => {
-      if (disposed) return;
-      const player = lottie.loadAnimation({
-        container,
-        renderer: 'svg',
-        loop: true,
-        autoplay: false,
-        animationData: structuredClone(animation),
-      });
-      let visible = false;
+    void import('lottie-web/build/player/lottie_light')
+      .then(({ default: lottie }) => {
+        if (disposed) return;
+        const player = lottie.loadAnimation({
+          container,
+          renderer: 'svg',
+          loop: true,
+          autoplay: false,
+          animationData: structuredClone(animation),
+        });
+        let visible = false;
 
-      function syncPlayback() {
-        if (motion.matches) {
-          player.goToAndStop(125, true);
-        } else if (visible) {
-          player.play();
-        } else {
-          player.pause();
+        function syncPlayback() {
+          if (motion.matches) {
+            player.goToAndStop(125, true);
+          } else if (visible) {
+            player.play();
+          } else {
+            player.pause();
+          }
         }
-      }
 
-      const observer = new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        syncPlayback();
+        const observer = new IntersectionObserver(([entry]) => {
+          visible = entry.isIntersecting;
+          syncPlayback();
+        });
+        observer.observe(container);
+        motion.addEventListener('change', syncPlayback);
+        player.addEventListener('DOMLoaded', syncPlayback);
+
+        cleanup = () => {
+          observer.disconnect();
+          motion.removeEventListener('change', syncPlayback);
+          player.destroy();
+        };
+      })
+      .catch(() => {
+        // The surrounding instructions and links remain usable if the player fails to load.
       });
-      observer.observe(container);
-      motion.addEventListener('change', syncPlayback);
-      player.addEventListener('DOMLoaded', syncPlayback);
-
-      cleanup = () => {
-        observer.disconnect();
-        motion.removeEventListener('change', syncPlayback);
-        player.destroy();
-      };
-    }).catch(() => {
-      // The surrounding instructions and links remain usable if the player fails to load.
-    });
 
     return () => {
       disposed = true;
@@ -86,7 +88,9 @@ export function GamePreview({
   return (
     <div
       ref={containerRef}
-      className={instruction ? 'game-preview game-preview--instruction' : 'game-preview card__thumb'}
+      className={
+        instruction ? 'game-preview game-preview--instruction' : 'game-preview card__thumb'
+      }
       role={instruction ? 'img' : undefined}
       aria-label={instruction ? description : undefined}
       aria-hidden={instruction ? undefined : true}

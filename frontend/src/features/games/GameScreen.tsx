@@ -68,7 +68,9 @@ export function GameScreen({
 
       {phase === 'showing' && task && (
         <div className="game-panel">
-          <span className="game-pill game-round">Раунд {session.round} из {session.totalRounds}</span>
+          <span className="game-pill game-round">
+            Раунд {session.round} из {session.totalRounds}
+          </span>
           {renderStimulus(task)}
           <Countdown msLeft={session.msLeft} totalMs={task.showTimeMs} />
         </div>
@@ -76,7 +78,9 @@ export function GameScreen({
 
       {phase === 'answering' && task && (
         <div className="game-panel">
-          <span className="game-pill game-round">Раунд {session.round} из {session.totalRounds}</span>
+          <span className="game-pill game-round">
+            Раунд {session.round} из {session.totalRounds}
+          </span>
           <p className="play__hint">{answerHint}</p>
           {renderAnswerForm(task, session.answer)}
         </div>
@@ -84,7 +88,9 @@ export function GameScreen({
 
       {phase === 'result' && lastResult && (
         <div className="game-panel">
-          <span className="game-pill game-round">Раунд {session.round} из {session.totalRounds}</span>
+          <span className="game-pill game-round">
+            Раунд {session.round} из {session.totalRounds}
+          </span>
           <div className="verdict">
             <span className="verdict__value">{lastResult.accuracy}%</span>
             <span className="verdict__label">

@@ -144,7 +144,13 @@ function generatePayload(gameType: GameType, difficulty: Difficulty, round: numb
       return {
         showTimeMs: level.showTimeMs,
         payload: {
-          sequence: makeSequence(level.length, level.minDeltaE, Math.random, round, difficulty === 1 ? 84 : 360),
+          sequence: makeSequence(
+            level.length,
+            level.minDeltaE,
+            Math.random,
+            round,
+            difficulty === 1 ? 84 : 360,
+          ),
         } as Record<string, unknown>,
       };
     }
